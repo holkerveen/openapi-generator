@@ -19,6 +19,7 @@ package org.openapitools.codegen.php;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.media.Schema;
+import io.swagger.v3.oas.models.media.StringSchema;
 import org.junit.jupiter.api.Assertions;
 import org.mockito.Answers;
 import org.openapitools.codegen.*;
@@ -184,6 +185,13 @@ public class AbstractPhpCodegenTest {
         Assert.assertEquals(codegen.toEnumValue("\"", "string"), "'\"'");
         Assert.assertEquals(codegen.toEnumValue("1.0", "float"), "1.0");
         Assert.assertEquals(codegen.toEnumValue("1", "int"), "1");
+    }
+
+    @Test
+    public void testStringDefaultValueEscaping() {
+        Assert.assertEquals(codegen.toDefaultValue(new StringSchema()._default("default")), "'default'");
+        Assert.assertEquals(codegen.toDefaultValue(new StringSchema()._default("won't fix")), "'won\\'t fix'");
+        Assert.assertEquals(codegen.toDefaultValue(new StringSchema()._default("C:\\temp\\")), "'C:\\\\temp\\\\'");
     }
 
     @Test

@@ -718,7 +718,7 @@ public abstract class AbstractPhpCodegen extends DefaultCodegen implements Codeg
             }
         } else if (ModelUtils.isStringSchema(p)) {
             if (p.getDefault() != null) {
-                return "'" + p.getDefault() + "'";
+                return "'" + escapeTextInSingleQuotes(String.valueOf(p.getDefault())) + "'";
             }
         }
 
