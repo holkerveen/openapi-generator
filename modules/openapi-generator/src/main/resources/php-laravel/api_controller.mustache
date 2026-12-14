@@ -41,43 +41,43 @@ class {{controllerName}} extends Controller
         {{#allParams}}
         {{^isPathParam}}
         {{#isFile}}
-        ${{paramName}} = $request->file('{{baseName}}');
+        ${{paramName}} = $request->file('{{{vendorExtensions.x-php-escaped-base-name}}}');
         {{/isFile}}
         {{#isBoolean}}
-        ${{paramName}} = $request->boolean('{{baseName}}');
+        ${{paramName}} = $request->boolean('{{{vendorExtensions.x-php-escaped-base-name}}}');
         {{/isBoolean}}
         {{#isInteger}}
-        ${{paramName}} = $request->integer('{{baseName}}');
+        ${{paramName}} = $request->integer('{{{vendorExtensions.x-php-escaped-base-name}}}');
         {{/isInteger}}
         {{#isLong}}
-        ${{paramName}} = $request->integer('{{baseName}}');
+        ${{paramName}} = $request->integer('{{{vendorExtensions.x-php-escaped-base-name}}}');
         {{/isLong}}
         {{#isNumber}}
-        ${{paramName}} = $request->float('{{baseName}}');
+        ${{paramName}} = $request->float('{{{vendorExtensions.x-php-escaped-base-name}}}');
         {{/isNumber}}
         {{#isFloat}}
-        ${{paramName}} = $request->float('{{baseName}}');
+        ${{paramName}} = $request->float('{{{vendorExtensions.x-php-escaped-base-name}}}');
         {{/isFloat}}
         {{#isDouble}}
-        ${{paramName}} = $request->float('{{baseName}}');
+        ${{paramName}} = $request->float('{{{vendorExtensions.x-php-escaped-base-name}}}');
         {{/isDouble}}
         {{#isString}}
-        ${{paramName}} = $request->string('{{baseName}}')->value();
+        ${{paramName}} = $request->string('{{{vendorExtensions.x-php-escaped-base-name}}}')->value();
         {{/isString}}
         {{#isByteArray}}
-        ${{paramName}} = $request->string('{{baseName}}')->value();
+        ${{paramName}} = $request->string('{{{vendorExtensions.x-php-escaped-base-name}}}')->value();
         {{/isByteArray}}
         {{#isDateTime}}
-        ${{paramName}} = $request->date('{{baseName}}');
+        ${{paramName}} = $request->date('{{{vendorExtensions.x-php-escaped-base-name}}}');
         {{/isDateTime}}
         {{#isDate}}
-        ${{paramName}} = $request->date('{{baseName}}');
+        ${{paramName}} = $request->date('{{{vendorExtensions.x-php-escaped-base-name}}}');
         {{/isDate}}
         {{#isArray}}
-        ${{paramName}} = $request->get('{{^isBodyParam}}{{baseName}}{{/isBodyParam}}{{#isBodyParam}}{{paramName}}{{/isBodyParam}}');
+        ${{paramName}} = $request->get('{{^isBodyParam}}{{{vendorExtensions.x-php-escaped-base-name}}}{{/isBodyParam}}{{#isBodyParam}}{{paramName}}{{/isBodyParam}}');
         {{/isArray}}
         {{#isMap}}
-        ${{paramName}} = $request->get('{{^isBodyParam}}{{baseName}}{{/isBodyParam}}{{#isBodyParam}}{{paramName}}{{/isBodyParam}}');
+        ${{paramName}} = $request->get('{{^isBodyParam}}{{{vendorExtensions.x-php-escaped-base-name}}}{{/isBodyParam}}{{#isBodyParam}}{{paramName}}{{/isBodyParam}}');
         {{/isMap}}
         {{^isPrimitiveType}}
         {{^isContainer}}

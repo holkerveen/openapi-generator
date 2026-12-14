@@ -22,6 +22,7 @@ import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 import static org.openapitools.codegen.utils.StringUtils.camelize;
 
@@ -155,6 +156,8 @@ public class PhpLaravelServerCodegen extends AbstractPhpCodegen implements Codeg
 
         operations.getOperation().forEach(operation -> {
             operation.vendorExtensions.put("x-route-name", operations.getPathPrefix() + "." + operation.operationIdSnakeCase.replace('_', '.'));
+            Stream.concat(operation.allParams.stream(), operation.pathParams.stream())
+                    .forEach(param -> param.vendorExtensions.put("x-php-escaped-base-name", escapeTextInSingleQuotes(param.baseName)));
         });
 
         return objs;

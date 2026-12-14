@@ -2,13 +2,13 @@ $validator = Validator::make(
             array_merge(
                 $request->all(),
                 [
-                    {{#pathParams}}'{{baseName}}' => ${{paramName}},{{/pathParams}}
+                    {{#pathParams}}'{{{vendorExtensions.x-php-escaped-base-name}}}' => ${{paramName}},{{/pathParams}}
                 ],
             ),
             [
             {{#allParams}}
             {{^bodyParam}}
-                '{{baseName}}' => [
+                '{{{vendorExtensions.x-php-escaped-base-name}}}' => [
                 {{#isFile}}
                     'file',
                 {{/isFile}}

@@ -77,6 +77,17 @@ public class PhpLaravelServerCodegenTest {
         TestUtils.assertFileContains(controller, "'regex:/^[a-z\\']+$/',");
     }
 
+    @Test
+    public void shouldEscapeWireNamesInRequestKeys() throws Exception {
+        Path controller = generateQuotesController();
+
+        TestUtils.assertFileContains(controller, "$request->string('o\\'neil')->value();");
+        TestUtils.assertFileContains(controller, "'o\\'neil' => [");
+        TestUtils.assertFileContains(controller, "$request->string('back\\\\\\\\slash')->value();");
+        TestUtils.assertFileContains(controller, "'back\\\\\\\\slash' => [");
+        TestUtils.assertFileNotContains(controller, "&#39;");
+    }
+
     private Path generateQuotesController() throws Exception {
         File output = Files.createTempDirectory("test").toFile();
         output.deleteOnExit();
