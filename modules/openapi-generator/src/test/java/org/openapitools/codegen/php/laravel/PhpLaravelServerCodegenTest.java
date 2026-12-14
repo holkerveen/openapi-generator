@@ -69,4 +69,25 @@ public class PhpLaravelServerCodegenTest {
 
         output.deleteOnExit();
     }
+
+    @Test
+    public void shouldEscapeSingleQuotesInRegexRule() throws Exception {
+        Path controller = generateQuotesController();
+
+        TestUtils.assertFileContains(controller, "'regex:/^[a-z\\']+$/',");
+    }
+
+    private Path generateQuotesController() throws Exception {
+        File output = Files.createTempDirectory("test").toFile();
+        output.deleteOnExit();
+
+        final CodegenConfigurator configurator = new CodegenConfigurator()
+                .setGeneratorName("php-laravel")
+                .setInputSpec("src/test/resources/3_0/php-laravel/single-quoted-literals.yaml")
+                .setOutputDir(output.getAbsolutePath().replace("\\", "/"));
+
+        List<File> files = new DefaultGenerator().opts(configurator.toClientOptInput()).generate();
+
+        return files.stream().filter(f -> f.getName().equals("QuotesController.php")).findFirst().orElseThrow().toPath();
+    }
 }

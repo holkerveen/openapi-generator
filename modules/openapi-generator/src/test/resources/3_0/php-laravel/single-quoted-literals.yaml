@@ -1,0 +1,19 @@
+openapi: 3.0.3
+info:
+  title: Values that end up in single-quoted PHP literals
+  version: 1.0.0
+paths:
+  /quotes:
+    get:
+      operationId: getQuotes
+      tags:
+        - quotes
+      parameters:
+        - name: surname
+          in: query
+          schema:
+            type: string
+            pattern: "^[a-z']+$"
+      responses:
+        '200':
+          description: OK

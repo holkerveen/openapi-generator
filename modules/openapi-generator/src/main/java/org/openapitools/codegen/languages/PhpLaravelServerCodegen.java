@@ -204,4 +204,9 @@ public class PhpLaravelServerCodegen extends AbstractPhpCodegen implements Codeg
     public String getSchemaType(Schema p) {
         return super.getSchemaType(p);
     }
+
+    @Override
+    public String toRegularExpression(String pattern) {
+        return addRegularExpressionDelimiter(escapeTextInSingleQuotes(pattern));
+    }
 }
