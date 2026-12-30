@@ -52,6 +52,12 @@ class UserController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -88,6 +94,12 @@ class UserController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -124,6 +136,12 @@ class UserController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -160,6 +178,12 @@ class UserController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     'username' => $username,
                 ],
@@ -203,6 +227,12 @@ class UserController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     'username' => $username,
                 ],
@@ -250,6 +280,12 @@ class UserController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -300,6 +336,12 @@ class UserController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -334,6 +376,12 @@ class UserController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     'username' => $username,
                 ],

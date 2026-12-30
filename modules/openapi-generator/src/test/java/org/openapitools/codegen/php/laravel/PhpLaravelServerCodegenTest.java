@@ -113,12 +113,13 @@ public class PhpLaravelServerCodegenTest {
     }
 
     /**
-     * Without the option, generated code must be byte-identical to the previous behavior: raw
-     * request values are passed through and no normalization is merged into the validation input.
+     * Normalization is the default; opting out restores the previous behavior: raw request values
+     * are passed through and no normalization is merged into the validation input.
      */
     @Test
-    public void shouldNotNormalizeArrayQueryParamsByDefault() throws Exception {
+    public void shouldNotNormalizeArrayQueryParamsWhenOptionIsDisabled() throws Exception {
         Map<String, Object> properties = new HashMap<>();
+        properties.put("normalizeArrayQueryParams", false);
 
         File output = Files.createTempDirectory("test").toFile();
 
@@ -135,6 +136,32 @@ public class PhpLaravelServerCodegenTest {
         Path petController = files.stream().filter(f -> f.getName().equals("PetController.php")).findFirst().orElseThrow().toPath();
         TestUtils.assertFileContains(petController, "$status = $request->get('status');");
         TestUtils.assertFileNotContains(petController, "collect('status')");
+
+        output.deleteOnExit();
+    }
+
+    /**
+     * normalizeArrayQueryParams defaults to true: without any option, non-exploded array query
+     * parameters are normalized.
+     */
+    @Test
+    public void shouldNormalizeArrayQueryParamsByDefault() throws Exception {
+        Map<String, Object> properties = new HashMap<>();
+
+        File output = Files.createTempDirectory("test").toFile();
+
+        final CodegenConfigurator configurator = new CodegenConfigurator()
+                .setGeneratorName("php-laravel")
+                .setAdditionalProperties(properties)
+                .setInputSpec("src/test/resources/3_0/php-laravel/petstore-with-fake-endpoints-models-for-testing.yaml")
+                .setOutputDir(output.getAbsolutePath().replace("\\", "/"));
+
+        final ClientOptInput clientOptInput = configurator.toClientOptInput();
+        DefaultGenerator generator = new DefaultGenerator();
+        List<File> files = generator.opts(clientOptInput).generate();
+
+        Path petController = files.stream().filter(f -> f.getName().equals("PetController.php")).findFirst().orElseThrow().toPath();
+        TestUtils.assertFileContains(petController, "$status = $request->has('status') ? array_filter(explode(',', $request->collect('status')->flatten()->implode(','))) : null;");
 
         output.deleteOnExit();
     }

@@ -52,6 +52,12 @@ class FakeClassnameTags123Controller extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],

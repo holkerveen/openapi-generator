@@ -52,6 +52,12 @@ class StoreController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     'order_id' => $orderId,
                 ],
@@ -95,6 +101,12 @@ class StoreController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -130,6 +142,12 @@ class StoreController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     'order_id' => $orderId,
                 ],
@@ -179,6 +197,12 @@ class StoreController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],

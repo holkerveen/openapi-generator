@@ -49,7 +49,7 @@ public class PhpLaravelServerCodegen extends AbstractPhpCodegen implements Codeg
     protected String controllerPackage;
     protected String routesFileName = "routes.php";
     protected String routesDirectory = "";
-    protected boolean normalizeArrayQueryParams = false;
+    protected boolean normalizeArrayQueryParams = true;
 
     public PhpLaravelServerCodegen() {
         super();

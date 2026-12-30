@@ -52,6 +52,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -86,6 +92,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -120,6 +132,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -160,6 +178,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -196,6 +220,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -232,6 +262,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -268,6 +304,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -304,6 +346,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -340,6 +388,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -384,6 +438,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -424,6 +484,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -460,6 +526,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -496,6 +568,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -532,6 +610,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -570,6 +654,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -606,6 +696,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -726,6 +822,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -793,6 +895,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -829,6 +937,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -865,6 +979,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -911,6 +1031,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -947,6 +1073,16 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        'pipe' => $request->has('pipe') ? array_filter(explode(',', $request->collect('pipe')->flatten()->implode(','))) : null,
+                        'ioutil' => $request->has('ioutil') ? array_filter(explode(',', $request->collect('ioutil')->flatten()->implode(','))) : null,
+                        'http' => $request->has('http') ? array_filter(explode(',', $request->collect('http')->flatten()->implode(','))) : null,
+                        'url' => $request->has('url') ? array_filter(explode(',', $request->collect('url')->flatten()->implode(','))) : null,
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -985,13 +1121,13 @@ class FakeController extends Controller
             return response()->json(['error' => 'Invalid input'], 400);
         }
 
-        $pipe = $request->get('pipe');
+        $pipe = $request->has('pipe') ? array_filter(explode(',', $request->collect('pipe')->flatten()->implode(','))) : null;
 
-        $ioutil = $request->get('ioutil');
+        $ioutil = $request->has('ioutil') ? array_filter(explode(',', $request->collect('ioutil')->flatten()->implode(','))) : null;
 
-        $http = $request->get('http');
+        $http = $request->has('http') ? array_filter(explode(',', $request->collect('http')->flatten()->implode(','))) : null;
 
-        $url = $request->get('url');
+        $url = $request->has('url') ? array_filter(explode(',', $request->collect('url')->flatten()->implode(','))) : null;
 
         $context = $request->get('context');
 
@@ -1021,6 +1157,12 @@ class FakeController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],

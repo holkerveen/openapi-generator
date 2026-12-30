@@ -52,6 +52,12 @@ class PetController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -92,6 +98,12 @@ class PetController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     'petId' => $petId,
                 ],
@@ -140,6 +152,13 @@ class PetController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        'status' => $request->has('status') ? array_filter(explode(',', $request->collect('status')->flatten()->implode(','))) : null,
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -156,7 +175,7 @@ class PetController extends Controller
             return response()->json(['error' => 'Invalid input'], 400);
         }
 
-        $status = $request->get('status');
+        $status = $request->has('status') ? array_filter(explode(',', $request->collect('status')->flatten()->implode(','))) : null;
 
 
         $apiResult = $this->api->findPetsByStatus($status);
@@ -186,6 +205,13 @@ class PetController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        'tags' => $request->has('tags') ? array_filter(explode(',', $request->collect('tags')->flatten()->implode(','))) : null,
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -202,7 +228,7 @@ class PetController extends Controller
             return response()->json(['error' => 'Invalid input'], 400);
         }
 
-        $tags = $request->get('tags');
+        $tags = $request->has('tags') ? array_filter(explode(',', $request->collect('tags')->flatten()->implode(','))) : null;
 
 
         $apiResult = $this->api->findPetsByTags($tags);
@@ -231,6 +257,12 @@ class PetController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     'petId' => $petId,
                 ],
@@ -278,6 +310,12 @@ class PetController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     
                 ],
@@ -326,6 +364,12 @@ class PetController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     'petId' => $petId,
                 ],
@@ -379,6 +423,12 @@ class PetController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     'petId' => $petId,
                 ],
@@ -428,6 +478,12 @@ class PetController extends Controller
         $validator = Validator::make(
             array_merge(
                 $request->all(),
+                array_filter(
+                    [
+                        
+                    ],
+                    fn ($v) => $v !== null,
+                ),
                 [
                     'petId' => $petId,
                 ],
