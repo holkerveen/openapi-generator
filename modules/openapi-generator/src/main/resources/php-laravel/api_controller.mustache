@@ -74,7 +74,22 @@ class {{controllerName}} extends Controller
         ${{paramName}} = $request->date('{{baseName}}');
         {{/isDate}}
         {{#isArray}}
+        {{#normalizeArrayQueryParams}}
+        {{#isQueryParam}}
+        {{^isCollectionFormatMulti}}
+        ${{paramName}} = $request->has('{{baseName}}') ? array_filter(explode(',', $request->collect('{{baseName}}')->flatten()->implode(','))) : null;
+        {{/isCollectionFormatMulti}}
+        {{#isCollectionFormatMulti}}
+        ${{paramName}} = $request->get('{{baseName}}');
+        {{/isCollectionFormatMulti}}
+        {{/isQueryParam}}
+        {{^isQueryParam}}
         ${{paramName}} = $request->get('{{^isBodyParam}}{{baseName}}{{/isBodyParam}}{{#isBodyParam}}{{paramName}}{{/isBodyParam}}');
+        {{/isQueryParam}}
+        {{/normalizeArrayQueryParams}}
+        {{^normalizeArrayQueryParams}}
+        ${{paramName}} = $request->get('{{^isBodyParam}}{{baseName}}{{/isBodyParam}}{{#isBodyParam}}{{paramName}}{{/isBodyParam}}');
+        {{/normalizeArrayQueryParams}}
         {{/isArray}}
         {{#isMap}}
         ${{paramName}} = $request->get('{{^isBodyParam}}{{baseName}}{{/isBodyParam}}{{#isBodyParam}}{{paramName}}{{/isBodyParam}}');

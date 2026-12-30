@@ -1,6 +1,15 @@
 $validator = Validator::make(
             array_merge(
                 $request->all(),
+{{#normalizeArrayQueryParams}}
+                array_filter(
+                    [
+                        {{#allParams}}{{#isQueryParam}}{{#isArray}}{{^isCollectionFormatMulti}}'{{baseName}}' => $request->has('{{baseName}}') ? array_filter(explode(',', $request->collect('{{baseName}}')->flatten()->implode(','))) : null,
+                        {{/isCollectionFormatMulti}}{{/isArray}}{{/isQueryParam}}{{/allParams}}
+                    ],
+                    fn ($v) => $v !== null,
+                ),
+{{/normalizeArrayQueryParams}}
                 [
                     {{#pathParams}}'{{baseName}}' => ${{paramName}},{{/pathParams}}
                 ],

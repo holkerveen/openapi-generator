@@ -30,6 +30,7 @@ import static org.openapitools.codegen.utils.StringUtils.camelize;
  */
 public class PhpLaravelServerCodegen extends AbstractPhpCodegen implements CodegenConfig {
     private static final String AUTOWIRE = "autowire";
+    private static final String NORMALIZE_ARRAY_QUERY_PARAMS = "normalizeArrayQueryParams";
     private final Logger LOGGER = LoggerFactory.getLogger(PhpLaravelServerCodegen.class);
 
     public CodegenType getTag() {
@@ -48,6 +49,7 @@ public class PhpLaravelServerCodegen extends AbstractPhpCodegen implements Codeg
     protected String controllerPackage;
     protected String routesFileName = "routes.php";
     protected String routesDirectory = "";
+    protected boolean normalizeArrayQueryParams = false;
 
     public PhpLaravelServerCodegen() {
         super();
@@ -81,6 +83,9 @@ public class PhpLaravelServerCodegen extends AbstractPhpCodegen implements Codeg
         languageSpecificPrimitives.add("\\Illuminate\\Http\\UploadedFile");
 
         cliOptions.add(new CliOption(AUTOWIRE, "Should autowire be enabled.").defaultValue("false"));
+        cliOptions.add(CliOption.newBoolean(NORMALIZE_ARRAY_QUERY_PARAMS,
+                "Accept comma-separated and bracket notation for non-exploded array query parameters and pass them to the API handler as arrays. When disabled, the raw request value is passed through.",
+                normalizeArrayQueryParams));
     }
 
     @Override
@@ -88,6 +93,11 @@ public class PhpLaravelServerCodegen extends AbstractPhpCodegen implements Codeg
         super.processOpts();
 
         vendorExtensions.put("x-autowire", additionalProperties.getOrDefault(AUTOWIRE, "false").equals("true"));
+
+        if (additionalProperties.containsKey(NORMALIZE_ARRAY_QUERY_PARAMS)) {
+            normalizeArrayQueryParams = convertPropertyToBoolean(NORMALIZE_ARRAY_QUERY_PARAMS);
+        }
+        writePropertyBack(NORMALIZE_ARRAY_QUERY_PARAMS, normalizeArrayQueryParams);
 
         supportingFiles.add(new SupportingFile("routes.mustache", routesDirectory, routesFileName));
     }
